@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kannada Safe PDF Converter</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Noto+Sans+Kannada:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  </head>
+  <body>
+    <div class="background-effects">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+      <header class="header">
+        <div class="logo-container">
+          <i class="ph-fill ph-file-pdf icon-logo"></i>
+          <h1>Kannada PDF Converter</h1>
+        </div>
+        <p class="subtitle">
+          Flawlessly convert Word documents & text to PDF while preserving
+          Kannada Unicode formatting.
+        </p>
+      </header>
+
+      <main class="main-content">
+        <div class="grid-layout">
+          <!-- Left Panel: Input -->
+          <div class="panel input-panel glass-panel">
+            <div class="tabs">
+              <button class="tab-btn active" data-tab="upload">
+                <i class="ph ph-upload-simple"></i> Upload Word Option
+              </button>
+              <button class="tab-btn" data-tab="manual">
+                <i class="ph ph-keyboard"></i> Type Manually
+              </button>
+            </div>
+
+            <!-- Upload Tab -->
+            <div id="upload-tab" class="tab-content active">
+              <div class="upload-area" id="upload-area">
+                <i class="ph ph-file-doc upload-icon"></i>
+                <h3>Drag & Drop your .docx file</h3>
+                <p>or click to browse</p>
+                <input type="file" id="file-input" accept=".docx" hidden />
+                <button
+                  class="btn btn-secondary"
+                  onclick="document.getElementById('file-input').click()"
+                >
+                  Select File
+                </button>
+              </div>
+              <div class="file-info hidden" id="file-info">
+                <div class="file-details">
+                  <i class="ph ph-file-text"></i>
+                  <span id="file-name">filename.docx</span>
+                </div>
+                <button class="btn-icon" id="remove-file" title="Remove file">
+                  <i class="ph ph-x"></i>
+                </button>
+              </div>
+              <button
+                class="btn btn-primary full-width"
+                id="extract-btn"
+                disabled
+              >
+                <i class="ph ph-magic-wand"></i> Extract Text
+              </button>
+            </div>
+
+            <!-- Manual Tab -->
+            <div id="manual-tab" class="tab-content hidden">
+              <textarea
+                id="manual-text"
+                class="text-input"
+                placeholder="ಇಲ್ಲಿ ಕನ್ನಡವನ್ನು ಟೈಪ್ ಮಾಡಿ... (Type Kannada here...)"
+              ></textarea>
+              <button class="btn btn-primary full-width" id="use-text-btn">
+                <i class="ph ph-check-circle"></i> Use This Text
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Panel: Preview and Convert -->
+          <div class="panel preview-panel glass-panel">
+            <div class="panel-header">
+              <h2><i class="ph ph-eye"></i> Text Preview</h2>
+              <span class="badge" id="status-badge">Awaiting Input</span>
+            </div>
+
+            <div class="preview-area">
+              <textarea
+                id="preview-text"
+                class="kannada-text kannada-preview"
+                readonly
+                placeholder="Extracted or typed text will appear here..."
+              ></textarea>
+            </div>
+            <div class="action-bar">
+              <button
+                class="btn btn-success full-width"
+                id="convert-btn"
+                disabled
+              >
+                <i class="ph-bold ph-export"></i> Convert to PDF
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="history-panel glass-panel hidden" id="history-panel">
+          <h2><i class="ph ph-history"></i> Conversion History</h2>
+          <ul class="history-list" id="history-list">
+            <!-- History items will be populated here -->
+          </ul>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>Built for perfect Kannada font rendering | Uses Noto Sans Kannada</p>
+      </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loader-overlay hidden" id="loader">
+      <div class="spinner"></div>
+      <p id="loader-text">Processing...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
